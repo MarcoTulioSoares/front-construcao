@@ -1,0 +1,35 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+
+# next.js / build output
+.next
+out
+.turbo
+.vercel
+dist
+
+# env / secrets
+.env
+.env*.local
+
+# testing / coverage
+coverage
+.nyc_output
+test-results
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# misc
+.DS_Store
