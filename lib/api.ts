@@ -1,17 +1,36 @@
-import type { CreateUserRequest, FilialDetalhe, LoginRequest, LoginResponse } from "@/types/api"
+﻿import type { CreateUserRequest, FilialDetalhe, LoginRequest, LoginResponse } from "@/types/api"
 
-// Em produção, estas variáveis DEVEM ser definidas
-// Em desenvolvimento local, use os valores padrão de localhost
-const getEnvVar = (name: string, defaultValue: string): string => {
-  const value = process.env[name]
-  if (!value && process.env.NODE_ENV === "production") {
-    console.warn(`Variável de ambiente ${name} não definida em produção`)
+const FALLBACK_API_BASE_URL = "http://localhost:8090"
+const FALLBACK_AUTH_BASE_URL = "http://localhost:8089"
+type RuntimeEnvKey = "NEXT_PUBLIC_API_BASE_URL" | "NEXT_PUBLIC_AUTH_BASE_URL"
+
+const isProduction = process.env.NODE_ENV === "production"
+
+const readRuntimeConfig = (key: RuntimeEnvKey): string | undefined => {
+  if (typeof window === "undefined") {
+    return undefined
   }
-  return value ?? defaultValue
+  return window.__RUNTIME_CONFIG__?.[key]
 }
 
-export const API_BASE_URL = getEnvVar("NEXT_PUBLIC_API_BASE_URL", "http://localhost:8090")
-export const AUTH_BASE_URL = getEnvVar("NEXT_PUBLIC_AUTH_BASE_URL", "http://localhost:8089")
+const resolveEnvVar = (key: RuntimeEnvKey, fallback: string, envValue: string | undefined): string => {
+  const runtimeValue = readRuntimeConfig(key)
+  if (!runtimeValue && !envValue && isProduction) {
+    console.warn(`Variavel de ambiente ${key} nao definida em producao. Usando ${fallback}.`)
+  }
+  return runtimeValue ?? envValue ?? fallback
+}
+
+export const API_BASE_URL = resolveEnvVar(
+  "NEXT_PUBLIC_API_BASE_URL",
+  FALLBACK_API_BASE_URL,
+  process.env.NEXT_PUBLIC_API_BASE_URL,
+)
+export const AUTH_BASE_URL = resolveEnvVar(
+  "NEXT_PUBLIC_AUTH_BASE_URL",
+  FALLBACK_AUTH_BASE_URL,
+  process.env.NEXT_PUBLIC_AUTH_BASE_URL,
+)
 
 async function parseResponse<T>(response: Response): Promise<T> {
   if (response.status === 204) {
@@ -40,7 +59,7 @@ export async function loginRequest(credentials: LoginRequest): Promise<LoginResp
   })
 
   if (!response.ok) {
-    let message = "Não foi possível autenticar"
+    let message = "NÃ£o foi possÃ­vel autenticar"
     try {
       const body = await response.json()
       message = body.message ?? message
@@ -71,7 +90,7 @@ export async function registerUserRequest(payload: CreateUserRequest): Promise<F
   })
 
   if (!response.ok) {
-    let message = "Não foi possível criar o usuário"
+    let message = "NÃ£o foi possÃ­vel criar o usuÃ¡rio"
     try {
       const body = await response.json()
       message = body.message ?? message
@@ -86,3 +105,4 @@ export async function registerUserRequest(payload: CreateUserRequest): Promise<F
 
   return parseResponse<FilialDetalhe | undefined>(response)
 }
+
