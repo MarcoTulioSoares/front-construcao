@@ -59,7 +59,7 @@ export async function loginRequest(credentials: LoginRequest): Promise<LoginResp
   })
 
   if (!response.ok) {
-    let message = "NÃ£o foi possÃ­vel autenticar"
+    let message = "Não foi possível autenticar"
     try {
       const body = await response.json()
       message = body.message ?? message
@@ -90,7 +90,7 @@ export async function registerUserRequest(payload: CreateUserRequest): Promise<F
   })
 
   if (!response.ok) {
-    let message = "NÃ£o foi possÃ­vel criar o usuÃ¡rio"
+    let message = "Não foi possível criar o usuário"
     try {
       const body = await response.json()
       message = body.message ?? message
@@ -105,4 +105,3 @@ export async function registerUserRequest(payload: CreateUserRequest): Promise<F
 
   return parseResponse<FilialDetalhe | undefined>(response)
 }
-

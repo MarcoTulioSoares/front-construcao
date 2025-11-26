@@ -160,7 +160,7 @@ O relatorio sera gerado em:
 Para satisfazer o pedido do Selenium, rodar o dashboard e executar o script que cria uma filial temporária e autentica via UI:
 
 ```bash
-cd store-management-dashboard
+cd front-construcao
 HOST_PORT=8084 \
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8090 \
 NEXT_PUBLIC_AUTH_BASE_URL=http://localhost:8089 \
@@ -176,3 +176,15 @@ SELENIUM_HEADLESS=false npx pnpm selenium:test
 ```
 
 O teste cria um usuário temporário, faz login via UI, navega por todas as telas (Dashboard, Filiais, Ferramentas, Materiais), testa modais e dropdowns, e finaliza com logout. O resumo no terminal mostra quantos testes passaram/falharam.
+
+### Dica para o erro `Cannot find package 'chromedriver'`
+
+Se o comando acima falhar com `ERR_MODULE_NOT_FOUND: Cannot find package 'chromedriver'`, instale as dependências antes:
+
+```bash
+cd front-construcao
+npx pnpm install
+SELENIUM_HEADLESS=false npx pnpm selenium:test
+```
+
+Pré‑requisitos para o teste rodar: ter o Google Chrome instalado, as APIs ligadas (porta `8090` por padrão) e o dashboard acessível (`8084` se usar o Docker Compose mostrado acima).
